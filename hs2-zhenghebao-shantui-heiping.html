@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>装完整合包闪退、黑屏、MOD 不生效？按这张表一项一项排查</title>
+<meta name="description" content="装完整合包闪退、黑屏、MOD 不生效？按这张表一项一项排查">
+<link rel="canonical" href="https://wailianbot1.github.io/infotektur-com/hs2-zhenghebao-shantui-heiping.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/infotektur-com/">资料笔记</a></p>
+<h1>装完整合包闪退、黑屏、MOD 不生效？按这张表一项一项排查</h1>
+<p>整合包装完打不开，是很多人在 HS2 和 HoneyCome 上遇到的第一道坎：有的黑屏，有的闪退，有的进得去但 MOD 一个都不生效。别急着重装，先按顺序查几个最常见的原因，多数能很快定位。这些游戏只能在 Windows 电脑上玩，没有手机版。本文为个人整理，与 ILLUSION、ILLGAMES 无隶属关系。文中提到的游戏只能在 Windows 电脑上玩，没有手机版。</p>
+<h2>第一步：先备份，再动手</h2>
+<p>在改任何东西之前，把游戏目录里的 UserData 文件夹整个复制出来备份。补丁会改动游戏目录里的部分文件，只有 UserData 是安全的。很多人是因为没备份，才把存档和人物卡一起弄丢。</p>
+<h2>第二步：按现象对号入座</h2>
+<ul><li>闪退、黑屏、提示缺 dll：先查杀毒软件隔离区，再看游戏路径是否带中文或日文（建议放在像 D:\Games\HS2 这样的路径），最后看运行库和显卡驱动。BepInEx 这类插件框架的文件有时会被杀毒软件误报隔离，被隔离的文件到隔离区确认来源后再决定是否恢复。</li><li>装了没反应、MOD 不生效：看游戏目录里有没有生成 BepInEx\config 和 BepInEx\LogOutput.log，有说明框架生效；再看 BepInEx 大版本，HS2 及更早的作品用 5，HoneyCome 及更新的作品用 6；zipmod 的放置位置也要对。</li><li>存档、人物卡读不出来：先用备份还原 UserData；人物卡读不出多半是缺了这张卡用到的 MOD。</li><li>界面还是日文、乱码：看翻译插件和游戏版本是否对应，包里到底带没带中文。</li><li>装完很卡：显卡和内存是否够用，MOD 越多越吃配置。</li></ul>
+<h2>第三步：怎么装才不容易出问题</h2>
+<ol><li>装好游戏本体，有追加包的先装追加包，启动一次再退出，让游戏生成自己的 UserData。</li><li>把整合包下载到游戏目录以外的文件夹。</li><li>一次只装一个包，不要叠装几个整合包。</li><li>进游戏确认存档和人物卡能读；有问题就把最近加的 MOD 移出去，一次只加一个再试。</li></ol>
+<h2>如果你用的是 Steam 版</h2>
+<p>Steam 自动更新可能把已装好的 MOD 弄坏，想稳定玩可以暂停该游戏的自动更新；在 Steam 里点「验证游戏文件」之后，靠补丁装上的功能会丢，需要重新跑一遍补丁。另外 Steam 版的补丁和日本版不一定通用，具体差别见 <a href="https://infotektur.com/guides/steam-riban/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=infotektur-20261218&amp;utm_content=a05">Steam 版和日本版区别</a>。</p>
+<h2>一个实用习惯</h2>
+<p>每次只改一样东西。装了新 MOD 就进游戏确认一次，出问题时回退的范围最小。再把装过的东西记在一个文本文件里，包括整合包名字、日期和适配的游戏版本，下次排查时能直接对照，不用凭记忆猜。</p>
+<h2>常见问题</h2>
+<p><strong>整合包装完黑屏，是包的问题吗？</strong> 不一定，路径带中文、杀毒软件隔离文件、缺运行库都会导致，先排除这几项。</p>
+<p><strong>怎么判断整合包有没有生效？</strong> 看游戏目录里有没有生成 BepInEx\config 和 BepInEx\LogOutput.log。</p>
+<p>挑包的七项检查，以及每类问题对应的排查页，都整理在 <a href="https://infotektur.com/guides/zhenghebao/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=infotektur-20261218&amp;utm_content=a05">HS2 / HoneyCome 整合包怎么选</a>。想找整理好的中文整合资源，可以到 <a href="https://illusiong.com?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=infotektur-20261218&amp;utm_content=a05">illusiong.com</a> 按作品名搜索，资源页打开慢可以试试 <a href="https://xiaoyaog.com/">xiaoyaog.com</a>。</p>
+</body>
+</html>

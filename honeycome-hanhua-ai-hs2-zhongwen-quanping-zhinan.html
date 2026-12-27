@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HoneyCome 汉化补丁、AI少女 / HS2 中文全屏设置与整合包避坑</title>
+<meta name="description" content="HoneyCome 汉化补丁、AI少女 / HS2 中文全屏设置与整合包避坑">
+<link rel="canonical" href="https://wailianbot1.github.io/infotektur-com/honeycome-hanhua-ai-hs2-zhongwen-quanping-zhinan.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/infotektur-com/">资料笔记</a></p>
+<h1>HoneyCome 汉化补丁、AI少女 / HS2 中文全屏设置与整合包避坑</h1>
+<p>HoneyCome 装好后界面是日文或英文，想换成中文，常见做法是安装汉化补丁；AI少女 和 Honey Select 2（HS2）则经常同时遇到界面语言、全屏显示，以及挑整合包时不知道该看什么。这几件事都和手里的版本、插件框架 BepInEx，以及资源说明是否写清楚有关。这篇按安装、排查、显示设置和整合包选择的顺序整理，方便对照。文中作品仅支持 PC，没有手机版。本文为个人整理，与 ILLUSION、ILLGAMES 无隶属关系。</p>
+<h2>一、HoneyCome 汉化补丁安装前先对版本</h2>
+<p>HoneyCome 有 ILLGAMES 版和 Steam 版。厂商注明 Steam 版是独自规格，和 ILLGAMES 版不互通，网上的补丁和角色卡大多按 ILLGAMES 版制作。补丁说明如果写了版本号，或者要求先装 Dolce 追加包，要以说明为准。按 Steam 商店页，HoneyCome 的 Steam 版只列出英文和日文，想显示中文通常要靠汉化补丁或带中文的整合版本。</p>
+<p>建议的安装顺序：</p>
+<ol><li>先把游戏目录里的 UserData 文件夹整个复制到别处。存档和角色卡都在这里。</li><li>游戏放在纯英文、层级不深的路径，避免中文或特殊符号导致个别文件读不到。</li><li>先装 BepInEx，并启动一次游戏，让它生成配置和日志。</li><li>再按补丁说明，把汉化插件放到 BepInEx 的 plugins 目录，翻译文本放到指定位置。解压后多套了一层文件夹时，要把里面的文件取出来。</li><li>启动游戏看界面是否变成中文；没有变化就打开 BepInEx 日志，看框架和汉化插件有没有加载失败。</li></ol>
+<p>版本对应、放置目录和日志检查的完整说明，见 <a href="https://infotektur.com/guides/honeycome-hanhua/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=infotektur-20261227">HoneyCome 汉化补丁怎么用</a>。</p>
+<h2>二、汉化补丁不生效时怎么查</h2>
+<p>装了补丁仍是原来的语言，或者出现乱码，可以按下面顺序排除：</p>
+<ul><li>BepInEx 没有加载。游戏能打开，不代表插件都加载成功。</li><li>补丁和版本不对应。ILLGAMES 版和 Steam 版的补丁混用，或者版本号不一致，都可能完全不生效或出现乱码。</li><li>文件放错位置。插件没进 plugins 目录，翻译文本放在了别的文件夹。</li><li>字体缺失。出现方框时，检查补丁是否要求同时安装字体。</li><li>安全软件隔离了插件文件。</li><li>插件互相冲突。先只保留 BepInEx 和汉化插件对比，正常后再逐个加回。</li><li>只翻译了一部分。有的补丁只覆盖界面，角色卡里的文字仍是原文，这不是安装失败。</li></ul>
+<p>装完后打不开或闪退时，先把新装的补丁移出插件目录，确认游戏能否恢复，再查路径和运行库。一次只改一样，出问题更好回退。</p>
+<h2>三、AI少女 / HS2 设置中文</h2>
+<p>搜「ai少女怎么设置中文」「hs2怎么设置中文」的人，情况大致分两类。</p>
+<p>手里的版本本身带中文时，按 Steam 商店页，Steam 版 AI少女 和 HoneySelect2 Libido DX 列了简体中文和繁体中文，可以在启动前的设置程序或游戏内设置里选择语言，改完后重新启动。</p>
+<p>手里的版本只有日文时，设置里没有中文可选项，需要安装对应版本的汉化补丁。补丁要和日本版还是 Steam 版、版本号、有没有追加内容对得上。改了语言没重启、补丁装了但 BepInEx 没加载、Steam 版和日本版补丁混用，是比较常见的原因。</p>
+<h2>四、AI少女 / HS2 设置全屏</h2>
+<p>「ai少女怎么设置全屏」「hs2怎么全屏」多数能在游戏目录里的设置程序解决。常见文件名是 InitSetting.exe，可以在这里选择分辨率、画质，以及全屏或窗口模式，保存后再启动游戏。</p>
+<p>设置了全屏却没生效，或重启后变回窗口，先确认改完后点了保存，再检查有没有插件覆盖显示设置，以及所选分辨率是否合适。窗口两侧有黑边、画面被拉变形时，把分辨率改回显示器常用比例再看。语言和全屏的对照步骤见 <a href="https://infotektur.com/guides/zhongwen-quanping/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=infotektur-20261227">AI少女 / HS2 中文和全屏设置</a>。</p>
+<h2>五、整合包怎么选，避开常见坑</h2>
+<p>显示、中文和汉化这些问题，和手里装的是哪一种版本关系很大。常见来源有四种：</p>
+<ul><li><strong>原版</strong>：游戏本体加需要的追加包，界面多为日文，不带额外插件，出问题时最容易判断原因。</li><li><strong>汉化补丁</strong>：只解决文字显示，要和游戏版本对得上。</li><li><strong>整合包</strong>：把本体、汉化、插件和相关文件打包在一起，没有统一标准，不同来源差别很大。</li><li><strong>Steam 版</strong>：面向海外发行，名称和规格常和日本版不同，日本版的补丁不一定能直接用在 Steam 版上。</li></ul>
+<p>挑整合包时，建议看清这几点：写没写清楚适配的游戏版本；有没有说明是 ILLGAMES 版还是 Steam 版；有没有列出包含的汉化和插件；有没有说明怎么切换语言和显示模式；出问题时能不能用原来的备份还原。HoneyCome 本体需要 20GB 以上空闲空间，装 Dolce 还要再加约 20GB，空间不够时不要直接覆盖安装。不要把不同作品、不同版本的补丁混在同一个目录里试。对照说明见 <a href="https://infotektur.com/guides/zhenghebao/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=infotektur-20261227">HS2 / HoneyCome 整合包怎么选</a>。</p>
+<p>如果导入人物卡后皮肤发黑，先用自己做的普通人物对比，再查这张卡依赖的材质和文件是否齐全，详见 <a href="https://infotektur.com/guides/pifu-bianhei/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=infotektur-20261227">人物卡导入后皮肤变黑排查</a>。</p>
+<h2>六、动手之前先备份</h2>
+<p>不管是装汉化补丁、改中文和全屏，还是更换整合包，都建议先把 UserData 文件夹整个复制到别的地方，并在备份文件夹名里写上日期。出问题时可以直接还原，不必从头再装。</p>
+<h2>七、常见问题</h2>
+<p><strong>HoneyCome 装了汉化补丁还是日文怎么办？</strong></p>
+<p>先看 BepInEx 日志确认插件是否加载，再核对补丁适用版本和游戏版本是否一致、文件是否放对位置。</p>
+<p><strong>设置了全屏，重启后变回窗口怎么办？</strong></p>
+<p>确认在设置程序里改完后点了保存，再检查有没有插件覆盖了显示设置。</p>
+<p><strong>整合包和单独的汉化补丁怎么选？</strong></p>
+<p>已经装好游戏、愿意自己核对版本的人，适合单独装汉化补丁。不想逐个处理插件框架、翻译文件和字体的人，可以看带中文的整合版本，但要先核对适配版本和硬盘空间。</p>
+<p><strong>这些作品有手机版吗？</strong></p>
+<p>没有。HoneyCome、AI少女 和 HS2 仅支持 PC，没有手机版，需要在 Windows 电脑上运行。</p>
+<h2>八、去哪里找资源</h2>
+<p>排查完如果想找 HoneyCome 的汉化补丁、带中文的整合版本，或者 AI少女 / HS2 的相关资源，可以到 <a href="https://illusiong.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=infotektur-20261227&amp;utm_content=end">illusiong.com</a> 按作品名搜索，下载前看清版本说明；资源页打开慢时可以试试 <a href="https://xiaoyaog.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=infotektur-20261227&amp;utm_content=end">xiaoyaog.com</a>。</p>
+<p>本文为个人整理，与 ILLUSION、ILLGAMES 无隶属关系；文中作品仅支持 PC，没有手机版。</p>
+</body>
+</html>
